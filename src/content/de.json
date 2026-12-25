@@ -678,6 +678,14 @@
         ]
       },
       {
+        "heading": "MARGIN-DEMO",
+        "lines": [
+          "Unter margin.shruggie.consulting können Sie eine Demo mit erfundenen Zahlen ausprobieren. Sie wird über Cloudflare in der EU bereitgestellt. Beim Aufruf verarbeitet Cloudflare technisch Ihre IP-Adresse und Angaben zu Ihrem Browser; technische Protokolle werden nach spätestens sieben Tagen automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist, die Demo sicher bereitzustellen.",
+          "Die Demo setzt keine Cookies. Was Sie darin eintragen oder einstellen, wird nur in Ihrem Browser gespeichert (Local Storage, Schlüssel „shruggie-margin-1“), damit es beim nächsten Besuch noch da ist, und nicht an mich übermittelt. Sie können es über die Einstellungen Ihres Browsers jederzeit löschen.",
+          "Wenn Sie das Formular „Mit eigenen Zahlen“ absenden, verarbeite ich Ihre Angaben (Name, E-Mail-Adresse, Agentur, genutzte Programme und Nachricht) wie bei einer Anfrage über das Kontaktformular."
+        ]
+      },
+      {
         "heading": "SCHRIFTARTEN",
         "lines": [
           "Die verwendeten Schriftarten werden lokal von diesem Server ausgeliefert. Es besteht keine Verbindung zu Google Fonts und es werden dabei keine Daten an Dritte übertragen."
@@ -694,7 +702,7 @@
       {
         "heading": "STAND",
         "lines": [
-          "Diese Datenschutzerklärung hat den Stand November 2026 und wird bei Änderungen der Website oder der Rechtslage angepasst."
+          "Diese Datenschutzerklärung hat den Stand Dezember 2026 und wird bei Änderungen der Website oder der Rechtslage angepasst."
         ]
       }
     ],
@@ -732,6 +740,11 @@
         "title": "Wann rechnet sich eine Neueinstellung?",
         "text": "Ab welchem Monat eine neue Person mehr eingebracht hat, als sie gekostet hat, und wie viel Geld bis dahin vorzustrecken ist. Mit Auswertung als PDF."
       }
+    },
+    "margin": {
+      "title": "Welcher Kunde bringt wirklich Geld?",
+      "text": "Margin ist eine Demo mit erfundenen Zahlen: Sie verbindet Buchhaltung und Zeiterfassung und zeigt, was nach Fremdkosten und Stunden von jedem Kunden übrig bleibt. Mit eigenen Zahlen geht es noch nicht, dafür kannst du dich vormerken lassen.",
+      "open": "Demo öffnen"
     },
     "note": "Alle Beträge in den Tools sind Richtwerte zur Veranschaulichung und ersetzen keine Kalkulation mit deinen eigenen Zahlen.",
     "copyright": "© 2026 Shruggie Consulting",

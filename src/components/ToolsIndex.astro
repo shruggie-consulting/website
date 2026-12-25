@@ -48,6 +48,16 @@ const c = content[lang].tools;
                 </li>
               ))
             }
+            {/* Margin lives on its own address, served by the workspace. */}
+            <li>
+              <a class="tl-item" href={lang === "en" ? "https://margin.shruggie.consulting/?lang=en" : "https://margin.shruggie.consulting/"}>
+                <h2>{c.margin.title}</h2>
+                <div class="tl-item__text">
+                  <p>{c.margin.text}</p>
+                  <span class="h4-link">{c.margin.open}</span>
+                </div>
+              </a>
+            </li>
           </ul>
           <p class="tl-note">{c.note}</p>
         </div>
