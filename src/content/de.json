@@ -729,24 +729,32 @@
     "back": "ZUR STARTSEITE",
     "all": "Alle Tools",
     "title": "Tools",
-    "intro": "Kleine Rechner für Fragen, die in jeder Agentur irgendwann auf dem Tisch liegen. Kostenlos und ohne Anmeldung. Gerechnet wird in deinem Browser, deine Zahlen verlassen ihn nicht.",
+    "intro": "Für die Zahlen, über die in jeder Agentur irgendwann gesprochen wird. Hourly und Hire sind kostenlos und ohne Anmeldung, gerechnet wird nur in deinem Browser.",
     "open": "Tool öffnen",
     "items": {
       "toolRate": {
-        "title": "Was steckt in einem Stundensatz?",
-        "text": "Gehalt geteilt durch Arbeitsstunden ist die Rechnung, die fast jeder zuerst macht. Der Rechner zeigt Posten für Posten, was dabei fehlt, und vergleicht deinen heutigen Satz mit dem Break-even."
+        "title": "Hourly",
+        "tagline": "Der Stundensatz-Rechner",
+        "text": "Gehalt geteilt durch Arbeitsstunden ist die Rechnung, die fast jeder zuerst macht. Hourly zeigt Posten für Posten, was dabei fehlt, und vergleicht deinen heutigen Satz mit dem Break-even."
       },
       "toolHire": {
-        "title": "Wann rechnet sich eine Neueinstellung?",
-        "text": "Ab welchem Monat eine neue Person mehr eingebracht hat, als sie gekostet hat, und wie viel Geld bis dahin vorzustrecken ist. Mit Auswertung als PDF."
+        "title": "Hire",
+        "tagline": "Der Rechner für neue Leute",
+        "text": "Hire zeigt, ab welchem Monat eine neue Person mehr eingebracht hat, als sie gekostet hat, und wie viel Geld du bis dahin vorstreckst. Die Auswertung bekommst du als PDF."
       }
     },
     "margin": {
-      "title": "Welcher Kunde bringt wirklich Geld?",
-      "text": "Margin ist eine Demo mit erfundenen Zahlen: Sie verbindet Buchhaltung und Zeiterfassung und zeigt, was nach Fremdkosten und Stunden von jedem Kunden übrig bleibt. Mit eigenen Zahlen geht es noch nicht, dafür kannst du dich vormerken lassen.",
-      "open": "Demo öffnen"
+      "tagline": "Die echte Marge jedes Kunden, direkt aus deiner Buchhaltung und Zeiterfassung.",
+      "text": [
+        "Dein größter Kunde kann der sein, an dem du am wenigsten verdienst. Margin zieht Fremdkosten und Overhead ab, rechnet die Stunden deines Teams dagegen und zeigt dir, was am Ende übrig bleibt.",
+        "Rutscht ein Kunde ab, siehst du, ob es am Preis oder an den Stunden liegt. Du spielst durch, was ein höherer Satz oder weniger Stunden bringen würden, und gehst mit den passenden Argumenten ins Gespräch.",
+        "Margin verbindet sich mit Lexware Office oder sevdesk und mit Clockodo oder mite. Es liest nur mit, in deiner Buchhaltung ändert sich nichts."
+      ],
+      "early": "Die Anmeldung für den Start läuft. Trag dich ein und wir schreiben dir, sobald du mit deinen eigenen Zahlen loslegen kannst. Bis dahin kannst du dich in der Demo umsehen.",
+      "signup": "Früh anmelden",
+      "open": "Demo ansehen"
     },
-    "note": "Alle Beträge in den Tools sind Richtwerte zur Veranschaulichung und ersetzen keine Kalkulation mit deinen eigenen Zahlen.",
+    "note": "Alle Beträge in Hourly und Hire sind Richtwerte zur Veranschaulichung und ersetzen keine Kalkulation mit deinen eigenen Zahlen. Die Demo von Margin zeigt erfundene Zahlen.",
     "copyright": "© 2026 Shruggie Consulting",
     "imprint": "IMPRESSUM",
     "privacy": "DATENSCHUTZ",

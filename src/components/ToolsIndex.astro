@@ -1,6 +1,7 @@
 ---
 // Overview of the interactive tools (/tools/, /en/tools/), in the shell of the Consulting
-// page: the same header and footer, the shrug wallpaper behind the page head, one row per tool.
+// page: the same header and footer, the shrug wallpaper behind the page head, one row per tool,
+// Margin first with the logo it wears inside the product.
 import Base from "../layouts/Base.astro";
 import Backdrop from "./v2/Backdrop.astro";
 import V2Header from "./v2/V2Header.astro";
@@ -17,6 +18,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const c = content[lang].tools;
+const margin = `https://margin.shruggie.consulting/${lang === "en" ? "?lang=en" : ""}`;
 ---
 
 <Base lang={lang} page="tools">
@@ -35,12 +37,33 @@ const c = content[lang].tools;
       <section class="tl-body">
         <div class="container">
           <ul class="tl-list">
+            {/* Margin lives on its own address, served by the workspace; #own opens its sign-up. */}
+            <li class="tl-item tl-item--margin">
+              <h2>
+                <a class="tl-logo" href={margin} aria-label="Shruggie Workspace Margin">
+                  <span class="tl-logo__shrug">¯\_(ツ)_/¯</span>
+                  <span class="tl-logo__name">Shruggie<b>.</b></span>
+                  <span class="tl-logo__part">Workspace</span>
+                  <span class="tl-logo__tool">Margin</span>
+                </a>
+              </h2>
+              <div class="tl-item__text">
+                <p class="tl-tagline">{c.margin.tagline}</p>
+                {c.margin.text.map((p) => <p>{p}</p>)}
+                <p class="tl-early">{c.margin.early}</p>
+                <div class="tl-actions">
+                  <a class="c4-btn" href={`${margin}#own`}>{c.margin.signup}</a>
+                  <a class="c4-btn c4-btn--quiet" href={margin}>{c.margin.open}</a>
+                </div>
+              </div>
+            </li>
             {
               toolKeys.map((key) => (
                 <li>
                   <a class="tl-item" href={routes[key][lang]}>
                     <h2>{c.items[key].title}</h2>
                     <div class="tl-item__text">
+                      <p class="tl-tagline">{c.items[key].tagline}</p>
                       <p>{c.items[key].text}</p>
                       <span class="h4-link">{c.open}</span>
                     </div>
@@ -48,16 +71,6 @@ const c = content[lang].tools;
                 </li>
               ))
             }
-            {/* Margin lives on its own address, served by the workspace. */}
-            <li>
-              <a class="tl-item" href={lang === "en" ? "https://margin.shruggie.consulting/?lang=en" : "https://margin.shruggie.consulting/"}>
-                <h2>{c.margin.title}</h2>
-                <div class="tl-item__text">
-                  <p>{c.margin.text}</p>
-                  <span class="h4-link">{c.margin.open}</span>
-                </div>
-              </a>
-            </li>
           </ul>
           <p class="tl-note">{c.note}</p>
         </div>

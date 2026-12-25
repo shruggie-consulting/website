@@ -729,24 +729,32 @@
     "back": "BACK TO SITE",
     "all": "All tools",
     "title": "Tools",
-    "intro": "Small calculators for questions that land on the table in every agency sooner or later. Free, no sign-up. Everything is calculated in your browser and your numbers never leave it.",
+    "intro": "For the numbers every agency ends up talking about sooner or later. Hourly and Hire are free, need no sign-up and calculate only in your browser.",
     "open": "Open tool",
     "items": {
       "toolRate": {
-        "title": "What goes into an hourly rate?",
-        "text": "Salary divided by working hours is the calculation almost everyone does first. The calculator shows item by item what it leaves out, and compares your current rate with break-even."
+        "title": "Hourly",
+        "tagline": "The hourly rate calculator",
+        "text": "Salary divided by working hours is the calculation almost everyone does first. Hourly shows item by item what it leaves out, and compares your current rate with break-even."
       },
       "toolHire": {
-        "title": "When does a new hire pay off?",
-        "text": "The month from which a new person has brought in more than they cost, and how much money you advance until then. With a PDF evaluation."
+        "title": "Hire",
+        "tagline": "The new hire calculator",
+        "text": "Hire shows the month from which a new person has brought in more than they cost, and how much money you advance until then. You get the evaluation as a PDF."
       }
     },
     "margin": {
-      "title": "Which client really earns you money?",
-      "text": "Margin is a demo with made-up figures. It connects accounting and time tracking and shows what is left of each client after outside costs and hours. You can't use it with your own numbers yet, but you can put your name down.",
-      "open": "Open the demo"
+      "tagline": "The real margin of every client, straight from your accounting and time tracking.",
+      "text": [
+        "Your biggest client can be the one you earn the least on. Margin takes off outside costs and overhead, sets your team's hours against the rest and shows you what is left in the end.",
+        "When a client slips, you see whether it's the price or the hours. You test what a higher rate or fewer hours would do, and go into the conversation with the right arguments.",
+        "Margin connects to Lexware Office or sevdesk, and to Clockodo or mite. It only reads, so nothing changes in your books."
+      ],
+      "early": "Early sign-up is open. Leave your details and we'll write to you as soon as you can start with your own numbers. Until then, have a look around the demo.",
+      "signup": "Sign up early",
+      "open": "See the demo"
     },
-    "note": "All amounts in the tools are benchmarks for illustration and do not replace a calculation with your own numbers.",
+    "note": "All amounts in Hourly and Hire are benchmarks for illustration and do not replace a calculation with your own numbers. The Margin demo shows made-up figures.",
     "copyright": "© 2026 Shruggie Consulting",
     "imprint": "IMPRINT",
     "privacy": "PRIVACY POLICY",
