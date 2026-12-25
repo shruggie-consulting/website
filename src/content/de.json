@@ -678,11 +678,12 @@
         ]
       },
       {
-        "heading": "MARGIN-DEMO",
+        "heading": "MARGIN",
         "lines": [
           "Unter margin.shruggie.consulting können Sie eine Demo mit erfundenen Zahlen ausprobieren. Sie wird über Cloudflare in der EU bereitgestellt. Beim Aufruf verarbeitet Cloudflare technisch Ihre IP-Adresse und Angaben zu Ihrem Browser; technische Protokolle werden nach spätestens sieben Tagen automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist, die Demo sicher bereitzustellen.",
           "Die Demo setzt keine Cookies. Was Sie darin eintragen oder einstellen, wird nur in Ihrem Browser gespeichert (Local Storage, Schlüssel „shruggie-margin-1“), damit es beim nächsten Besuch noch da ist, und nicht an mich übermittelt. Sie können es über die Einstellungen Ihres Browsers jederzeit löschen.",
-          "Wenn Sie das Formular „Mit eigenen Zahlen“ absenden, verarbeite ich Ihre Angaben (Name, E-Mail-Adresse, Agentur, genutzte Programme und Nachricht) wie bei einer Anfrage über das Kontaktformular."
+          "Wenn Sie das Formular „Mit eigenen Zahlen“ absenden, verarbeite ich Ihre Angaben (Name, E-Mail-Adresse, Agentur, genutzte Programme und Nachricht) wie bei einer Anfrage über das Kontaktformular.",
+          "Wenn Sie ein Konto für Margin anlegen, verarbeite ich Ihren Namen, den Namen Ihrer Agentur, Ihre E-Mail-Adresse und Ihre Sprache, um das Konto bereitzustellen und Ihnen Anmeldecodes per E-Mail zu senden (Art. 6 Abs. 1 lit. b DSGVO), und gleiche diese Angaben in meinem Client Workspace mit bestehenden Kunden und Kontakten ab, um Bestandskunden den passenden Tarif zuzuordnen und neue Anmeldungen als Anfrage zu erfassen (Art. 6 Abs. 1 lit. f DSGVO); Ihre Zahlen aus Margin werden dabei nicht übertragen."
         ]
       },
       {
