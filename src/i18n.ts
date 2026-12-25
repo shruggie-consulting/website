@@ -142,35 +142,35 @@ export const meta: Record<PageKey, Record<Lang, Meta>> = {
   tools: {
     de: {
       title: "Tools — Shruggie Consulting",
-      description: "Kleine Rechner für Agenturen und Dienstleister: was in einem Stundensatz steckt und wann sich eine Neueinstellung rechnet.",
+      description: "Tools für Agenturen: Margin zeigt die echte Marge jedes Kunden, Hourly rechnet deinen Stundensatz durch und Hire deine nächste Neueinstellung.",
       ogImage: "/og/home.png",
     },
     en: {
       title: "Tools — Shruggie Consulting",
-      description: "Small calculators for agencies and service firms: what goes into an hourly rate and when a new hire pays off.",
+      description: "Tools for agencies: Margin shows the real margin of every client, Hourly works out your hourly rate and Hire your next new hire.",
       ogImage: "/og/home.png",
     },
   },
   toolRate: {
     de: {
-      title: "Was steckt in einem Stundensatz? — Shruggie Consulting",
+      title: "Hourly: Stundensatz-Rechner für Agenturen — Shruggie Consulting",
       description: "Interaktiver Rechner: Gehalt, Lohnnebenkosten, Marge und 25 oft vergessene Kostenposten zum Ein- und Ausschalten. Mit Break-even-Vergleich für den eigenen Stundensatz.",
       ogImage: "/og/home.png",
     },
     en: {
-      title: "What goes into an hourly rate? — Shruggie Consulting",
+      title: "Hourly: hourly rate calculator for agencies — Shruggie Consulting",
       description: "Interactive calculator: salary, employer contributions, margin and 25 often forgotten cost items to switch on and off. With a break-even comparison for your own rate.",
       ogImage: "/og/home.png",
     },
   },
   toolHire: {
     de: {
-      title: "Wann rechnet sich eine Neueinstellung? — Shruggie Consulting",
+      title: "Hire: Rechner für Neueinstellungen — Shruggie Consulting",
       description: "Interaktiver Rechner: ab welchem Monat eine neue Person mehr eingebracht hat, als sie gekostet hat, und wie viel bis dahin vorzustrecken ist. Mit Auswertung als PDF.",
       ogImage: "/og/home.png",
     },
     en: {
-      title: "When does a new hire pay off? — Shruggie Consulting",
+      title: "Hire: new hire calculator for agencies — Shruggie Consulting",
       description: "Interactive calculator: the month from which a new person has brought in more than they cost, and how much you advance until then. With a PDF evaluation.",
       ogImage: "/og/home.png",
     },
