@@ -9,10 +9,11 @@ import Base from "../../layouts/Base.astro";
 import Backdrop from "./Backdrop.astro";
 import V2Header from "./V2Header.astro";
 import V2Footer from "./V2Footer.astro";
+import { label } from "./label";
+import ContactV4 from "./ContactV4.astro";
 import PriceText from "./PriceText.astro";
 import { priceReady } from "./price";
-import { content, routes, type Lang } from "../../i18n";
-import { WHATSAPP_PATH, whatsappLink } from "./whatsapp";
+import { content, type Lang } from "../../i18n";
 import "../../styles/v2.css";
 import "../../styles/house/v4.css";
 import "../../styles/house/consulting-v4.css";
@@ -23,21 +24,16 @@ interface Props {
 
 const { lang } = Astro.props;
 const h = content[lang].home;
-const form = h.contact.form;
 const typed = h.hero.eyebrow.split(" · ");
 // The headline, one sentence a line.
 const lines = h.hero.title.match(/[^.]+\./g)?.map((s) => s.trim()) ?? [h.hero.title];
 const statement = h.about.title.split(" ");
-// The content files hold their labels in capitals (the current design sets them that way).
-// This version sets labels in sentence case: turned here, so the copy stays in one place.
-const label = (s: string) =>
-  s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/ (Und|And|The|For|Of) /g, (m) => m.toLowerCase()).replace(/^Ai-/, "AI-");
 // The approach heading in its three parts, one for each week ("Zuhören," "rechnen," "entscheiden.").
 const parts = h.approach.title.split(", ").map((w, i, all) => (i < all.length - 1 ? `${w},` : w));
 // Button and form labels in sentence case (the content files hold them in capitals).
 const t = {
-  de: { cta: "30-Minuten-Gespräch buchen", secondary: "Leistungen ansehen", more: "30-Minuten-Gespräch buchen", formTitle: "Oder schreib uns hier", submit: "Nachricht senden", whatsapp: "WhatsApp" },
-  en: { cta: "Book a 30-minute call", secondary: "See the services", more: "Book a 30-minute call", formTitle: "Or write to us here", submit: "Send message", whatsapp: "WhatsApp" },
+  de: { cta: "30-Minuten-Gespräch buchen", secondary: "Leistungen ansehen", more: "30-Minuten-Gespräch buchen" },
+  en: { cta: "Book a 30-minute call", secondary: "See the services", more: "Book a 30-minute call" },
 }[lang];
 const from = [-1, 0.14, 0.48];
 ---
@@ -216,49 +212,7 @@ const from = [-1, 0.14, 0.48];
         </div>
       </section>
 
-      <!-- Contact: the direct ways on the left, the form on the right. The form's attributes
-           are the ones scripts/contact-form.ts reads. -->
-      <section id="contact" class="c4-contact" aria-labelledby="c4-contact">
-        <Backdrop tone="ink" offset={3} />
-        <div class="container h4-grid">
-          <div class="c4-contact__text">
-            <h2 id="c4-contact">{h.contact.title}</h2>
-            <p class="lead">{h.contact.body}</p>
-            <dl class="c4-ways">
-              {h.contact.rows.map((r) => (
-                <div>
-                  <dt>{label(r.label)}</dt>
-                  <dd>{r.href ? <a href={r.href}>{r.value}</a> : r.value}</dd>
-                </div>
-              ))}
-              <div>
-                <dt>{t.whatsapp}</dt>
-                <dd>
-                  <a class="c4-ways__wa" href={whatsappLink(lang, "consulting")} target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={WHATSAPP_PATH} /></svg>{h.contact.whatsapp.number}</a>
-                  <small>{h.contact.whatsapp.note}</small>
-                </dd>
-              </div>
-            </dl>
-          </div>
-          <form class="c4-form" data-contact-form data-lang={lang} data-brand="consulting" novalidate>
-            <h3>{t.formTitle}</h3>
-            <label class="c4-field"><span>{form.name} <b aria-hidden="true">*</b></span><input name="name" autocomplete="name" required maxlength="200" /></label>
-            <label class="c4-field"><span>{form.company}</span><input name="company" autocomplete="organization" maxlength="200" /></label>
-            <label class="c4-field"><span>{form.email} <b aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
-            <label class="c4-field"><span>{form.phone}</span><input name="phone" type="tel" autocomplete="tel" maxlength="60" /></label>
-            <label class="c4-field"><span>{form.message} <b aria-hidden="true">*</b></span><textarea name="message" rows="5" required maxlength="5000" placeholder={form.messagePlaceholder}></textarea></label>
-            <!-- Left empty by people; bots fill it in. -->
-            <div class="cf-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
-            <label class="c4-consent">
-              <input type="checkbox" name="consent" required />
-              <span>{form.consent} <a href={routes.privacy[lang]}>{form.consentLink}</a>.</span>
-            </label>
-            <button class="c4-btn" type="submit">{t.submit}</button>
-            <p class="c4-status" role="status" aria-live="polite" data-status></p>
-            <script type="application/json" data-messages set:html={JSON.stringify({ sending: form.sending, sent: form.sent, errors: form.errors })} />
-          </form>
-        </div>
-      </section>
+      <ContactV4 lang={lang} brand="consulting" />
     </main>
 
     <V2Footer lang={lang} brand="consulting" />

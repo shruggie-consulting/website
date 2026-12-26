@@ -1,0 +1,67 @@
+---
+// Contact section of the v4 pages, for both brands: the direct ways on the left, the form on
+// the right. The form tells the workspace which brand the enquiry came from; its attributes
+// are the ones scripts/contact-form.ts reads. Styles: styles/house/consulting-v4.css (.c4-).
+import Backdrop from "./Backdrop.astro";
+import { content, routes, type Lang } from "../../i18n";
+import { WHATSAPP_PATH, whatsappLink } from "./whatsapp";
+import { label } from "./label";
+
+interface Props {
+  lang: Lang;
+  brand: "consulting" | "agency";
+}
+
+const { lang, brand } = Astro.props;
+const home = content[lang].home.contact;
+const text = brand === "agency" ? content[lang].agency.contact : home;
+// The 30-minute call belongs to Consulting; the Agency starts from a few lines about the project.
+const rows = brand === "agency" ? home.rows.slice(0, 1) : home.rows;
+const form = home.form;
+const t = {
+  de: { formTitle: "Oder schreib uns hier", submit: "Nachricht senden", whatsapp: "WhatsApp" },
+  en: { formTitle: "Or write to us here", submit: "Send message", whatsapp: "WhatsApp" },
+}[lang];
+---
+
+<section id="contact" class="c4-contact" aria-labelledby="c4-contact">
+  <Backdrop tone="ink" offset={3} />
+  <div class="container h4-grid">
+    <div class="c4-contact__text">
+      <h2 id="c4-contact">{text.title}</h2>
+      <p class="lead">{text.body}</p>
+      <dl class="c4-ways">
+        {rows.map((r) => (
+          <div>
+            <dt>{label(r.label)}</dt>
+            <dd>{r.href ? <a href={r.href}>{r.value}</a> : r.value}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>{t.whatsapp}</dt>
+          <dd>
+            <a class="c4-ways__wa" href={whatsappLink(lang, brand)} target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={WHATSAPP_PATH} /></svg>{home.whatsapp.number}</a>
+            <small>{home.whatsapp.note}</small>
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <form class="c4-form" data-contact-form data-lang={lang} data-brand={brand} novalidate>
+      <h3>{t.formTitle}</h3>
+      <label class="c4-field"><span>{form.name} <b aria-hidden="true">*</b></span><input name="name" autocomplete="name" required maxlength="200" /></label>
+      <label class="c4-field"><span>{form.company}</span><input name="company" autocomplete="organization" maxlength="200" /></label>
+      <label class="c4-field"><span>{form.email} <b aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+      <label class="c4-field"><span>{form.phone}</span><input name="phone" type="tel" autocomplete="tel" maxlength="60" /></label>
+      <label class="c4-field"><span>{form.message} <b aria-hidden="true">*</b></span><textarea name="message" rows="5" required maxlength="5000" placeholder={form.messagePlaceholder}></textarea></label>
+      <!-- Left empty by people; bots fill it in. -->
+      <div class="cf-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="c4-consent">
+        <input type="checkbox" name="consent" required />
+        <span>{form.consent} <a href={routes.privacy[lang]}>{form.consentLink}</a>.</span>
+      </label>
+      <button class="c4-btn" type="submit">{t.submit}</button>
+      <p class="c4-status" role="status" aria-live="polite" data-status></p>
+      <script type="application/json" data-messages set:html={JSON.stringify({ sending: form.sending, sent: form.sent, errors: form.errors })} />
+    </form>
+  </div>
+</section>
