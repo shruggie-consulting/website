@@ -671,6 +671,14 @@
         ]
       },
       {
+        "heading": "LINKEDIN-ANZEIGEN",
+        "lines": [
+          "Auf LinkedIn mache ich Werbung für meine Angebote, zum Beispiel für den Betatest von Margin. Wenn Sie in einer Anzeige ein Formular absenden, erhalte ich die Angaben, die Sie dort bestätigen, also Ihren Namen, Ihre E-Mail-Adresse, Ihr Unternehmen, Ihre Antworten auf meine Fragen und die Anzeige, über die Sie gekommen sind. Ich nutze sie, um mit Ihnen über das zu sprechen, wofür Sie sich gemeldet haben (Art. 6 Abs. 1 lit. b DSGVO).",
+          "Ihre Angaben speichere ich in meinem Client Workspace wie eine Anfrage über das Kontaktformular. Wird nichts daraus, lösche ich sie spätestens zwölf Monate nach der letzten Kommunikation.",
+          "Das Formular stellt die LinkedIn Ireland Unlimited Company, Wilton Place, Dublin 2, Irland, bereit. LinkedIn verarbeitet Ihre Daten dabei auch für eigene Zwecke, und eine Übermittlung in die USA kann nicht ausgeschlossen werden. Näheres steht in der Datenschutzerklärung von LinkedIn: https://www.linkedin.com/legal/privacy-policy"
+        ]
+      },
+      {
         "heading": "LIVE-OFFICE",
         "lines": [
           "Die Seite „Live aus dem Office“ (/agentur/office) lädt etwa alle 30 Sekunden einen anonymen Status aus meinem Client Workspace (workspace.shruggie.consulting, bereitgestellt über Cloudflare in der EU). Der Status enthält nur die Rollennamen und Räume unserer KI-Agenten und die Vornamen von Teammitgliedern, die gerade arbeiten.",

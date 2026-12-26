@@ -671,6 +671,14 @@
         ]
       },
       {
+        "heading": "LINKEDIN ADS",
+        "lines": [
+          "I advertise my services on LinkedIn, for example the beta test of Margin. If you send a form in an ad, I receive the details you confirm there: your name, your email address, your company, your answers to my questions and the ad you came from. I use them to talk to you about what you signed up for (Art. 6 (1) (b) GDPR).",
+          "I store your details in my Client Workspace in the same way as an enquiry sent through the contact form. If nothing comes of it, I delete them no later than twelve months after our last contact.",
+          "The form is provided by LinkedIn Ireland Unlimited Company, Wilton Place, Dublin 2, Ireland. LinkedIn also processes your data for its own purposes, and a transfer to the USA cannot be ruled out. You can find out more in LinkedIn's privacy policy: https://www.linkedin.com/legal/privacy-policy"
+        ]
+      },
+      {
         "heading": "LIVE OFFICE",
         "lines": [
           "The page “Live from the office” (/en/agency/office) loads an anonymous status from my Client Workspace about every 30 seconds (workspace.shruggie.consulting, served through Cloudflare in the EU). The status contains only the role names and rooms of our AI agents and the first names of team members who are working right now.",
