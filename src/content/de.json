@@ -761,11 +761,10 @@
         "Rutscht ein Kunde ab, siehst du, ob es am Preis oder an den Stunden liegt. Du spielst durch, was ein höherer Satz oder weniger Stunden bringen würden, und gehst mit den passenden Argumenten ins Gespräch.",
         "Margin verbindet sich mit Lexware Office oder sevdesk und mit Clockodo oder mite. Es liest nur mit, in deiner Buchhaltung ändert sich nichts."
       ],
-      "early": "Die Anmeldung für den Start läuft. Trag dich ein und wir schreiben dir, sobald du mit deinen eigenen Zahlen loslegen kannst. Bis dahin kannst du dich in der Demo umsehen.",
-      "signup": "Früh anmelden",
-      "open": "Demo ansehen"
+      "early": "Die Anmeldung für den Start läuft. Trag dich ein und wir schreiben dir, sobald du mit deinen eigenen Zahlen loslegen kannst.",
+      "signup": "Früh anmelden"
     },
-    "note": "Alle Beträge in Hourly und Hire sind Richtwerte zur Veranschaulichung und ersetzen keine Kalkulation mit deinen eigenen Zahlen. Die Demo von Margin zeigt erfundene Zahlen.",
+    "note": "Alle Beträge in Hourly und Hire sind Richtwerte zur Veranschaulichung und ersetzen keine Kalkulation mit deinen eigenen Zahlen.",
     "copyright": "© 2026 Shruggie Consulting",
     "imprint": "IMPRESSUM",
     "privacy": "DATENSCHUTZ",

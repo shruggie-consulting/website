@@ -761,11 +761,10 @@
         "When a client slips, you see whether it's the price or the hours. You test what a higher rate or fewer hours would do, and go into the conversation with the right arguments.",
         "Margin connects to Lexware Office or sevdesk, and to Clockodo or mite. It only reads, so nothing changes in your books."
       ],
-      "early": "Early sign-up is open. Leave your details and we'll write to you as soon as you can start with your own numbers. Until then, have a look around the demo.",
-      "signup": "Sign up early",
-      "open": "See the demo"
+      "early": "Early sign-up is open. Leave your details and we'll write to you as soon as you can start with your own numbers.",
+      "signup": "Sign up early"
     },
-    "note": "All amounts in Hourly and Hire are benchmarks for illustration and do not replace a calculation with your own numbers. The Margin demo shows made-up figures.",
+    "note": "All amounts in Hourly and Hire are benchmarks for illustration and do not replace a calculation with your own numbers.",
     "copyright": "© 2026 Shruggie Consulting",
     "imprint": "IMPRINT",
     "privacy": "PRIVACY POLICY",
