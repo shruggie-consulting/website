@@ -37,7 +37,7 @@ const margin = `https://margin.shruggie.consulting/${lang === "en" ? "?lang=en" 
       <section class="tl-body">
         <div class="container">
           <ul class="tl-list">
-            {/* Margin lives on its own address, served by the workspace; #own opens its sign-up. */}
+            {/* Margin lives on its own address, served by the workspace: early sign-up for now. */}
             <li class="tl-item tl-item--margin">
               <h2>
                 <a class="tl-logo" href={margin} aria-label="Shruggie Workspace Margin">
@@ -53,7 +53,6 @@ const margin = `https://margin.shruggie.consulting/${lang === "en" ? "?lang=en" 
                 <p class="tl-early">{c.margin.early}</p>
                 <div class="tl-actions">
                   <a class="c4-btn" href={`${margin}#own`}>{c.margin.signup}</a>
-                  <a class="c4-btn c4-btn--quiet" href={margin}>{c.margin.open}</a>
                 </div>
               </div>
             </li>
