@@ -1,0 +1,128 @@
+/* Hallmark · shape: Long page in chapters (kept order; custom compositions) · genre: modern-minimal · theme: brand · redesign: full · copy: verbatim
+ * paper: oklch(100% 0 0) · accent: oklch(50% 0.2 25) · display: Archivo Black · body: Space Grotesk · hero: Settled (the headline in three lines on the yellow field, the topics and both actions beside it) · nav: kept bar, ink over yellow · footer: kept · signature: the price is a shrug, set as large as a headline
+ * axes: light/display-heavy/warm · posture: full-palette (signal yellow leads the hero and the month, paper between, night ink for the contact) · contrast: pass · fold: pass · job: hire · imagery: one still from the live office · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, the pinned month repeats the pattern of the Consulting page on purpose; the two pages are one system */
+/* Hallmark · waive 47c · the shrug wallpaper is the brand's own pattern from the live site, tone on tone behind three bands · the owner asked to keep the many shrug faces from the original page */
+/* Hallmark · waive 77 · the team section is two paragraphs of the owner's copy beside a display headline, copy: verbatim · the pinned month right below carries the picture, and padding the text out would add words the owner did not write */
+/* Hallmark · waive 44c · the live office page has a short head on purpose · the running office itself, its one visual, starts on the first screen */
+/* Hallmark · dropped "Was das Team zum Beispiel macht" · 54 names it; the heading and the sentence beside it already say so */
+/* Hallmark · answered F8 · the month is the one pinned pattern, the statement and the reveal are the ones the Consulting page uses */
+
+/* Version 4 of the Agency page only: scoped to .a4 (shared pieces come from v4.css, .h4, and consulting-v4.css, .c4). */
+.a4-hero, .a4-month__pin { position: relative; overflow: clip; }
+/* Yellow ground: ink type; red stays the one spark (the wordmark's period, the cursor). */
+.a4 .v2-header:not(.is-solid) .v2-menu a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.a4 .v2-header:not(.is-solid) .v2-nav__lang, .a4 .v2-header:not(.is-solid) .v2-nav__login, .a4 .v2-header:not(.is-solid) .v2-nav__brand { border-color: var(--color-ink); }
+
+/* On yellow the focus ring is ink. */
+.a4-hero :focus-visible, .a4-live :focus-visible { outline-color: var(--color-ink); }
+
+/* ---------- Hero ---------- */
+.a4-hero { display: grid; align-content: center; min-height: min(100svh, 60rem); padding-block: calc(var(--space-3xl) + var(--space-lg)) var(--space-2xl); background: var(--color-signal); color: var(--color-ink); }
+.a4-hero .h4-grid { row-gap: var(--space-2xl); align-items: end; }
+.a4-hero__title { grid-column: 1 / span 8; text-wrap: balance; display: grid; justify-items: start; max-width: none; font-size: clamp(3rem, 10.4vw, 9.5rem); line-height: 1; }
+.a4-hero__aside { grid-column: 9 / span 4; display: grid; gap: var(--space-lg); }
+.a4-hero__typed { min-height: 1.2em; font: 400 var(--text-2xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); white-space: nowrap; }
+.a4-hero .v2-cursor { color: var(--color-accent-text); }
+.a4-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+/* ---------- Who we are ---------- */
+.a4-intro { padding-block: var(--section-gap); }
+.a4-intro .h4-grid { row-gap: var(--space-2xl); }
+.a4-intro__statement { --p: 1; grid-column: 1 / span 11; font-size: var(--text-display); }
+.c4 .a4-intro__statement { max-width: none; }
+.a4-intro__body { grid-column: 7 / span 6; font-size: var(--text-lead); line-height: 1.5; }
+
+/* ---------- The live office ---------- */
+.a4-office { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
+.a4-office .h4-grid { align-items: center; row-gap: var(--space-xl); }
+.a4-office__still { grid-column: 1 / span 7; }
+/* The still has a white ground: multiplied, it sits on the grey without a box. */
+.a4-office__still img { width: 100%; mix-blend-mode: multiply; transition: transform var(--dur-micro) var(--ease-out); }
+.a4-office__still:active img { transform: translateY(1px); }
+.a4-office__text { grid-column: 9 / span 4; display: grid; justify-items: start; gap: var(--space-lg); }
+
+/* ---------- The team ---------- */
+.a4-team { padding-block: var(--section-gap) var(--section-gap-s); }
+.a4-team .h4-grid { align-items: start; row-gap: var(--space-xl); }
+.a4-team h2 { grid-column: 1 / span 6; font-size: var(--text-display-s); }
+.a4-team__text { grid-column: 7 / span 6; display: grid; gap: var(--space-lg); font-size: var(--text-lg); line-height: 1.5; }
+.a4-team__text p { max-width: none; }
+
+/* ---------- The month: one scrolled chapter on the yellow field ---------- */
+.a4-month { --p: 1; background: var(--color-signal); color: var(--color-ink); }
+.a4-month__pin { display: grid; align-content: center; padding-block: var(--section-gap-s); }
+.a4-month .container { display: grid; gap: var(--space-2xl); }
+.a4-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.a4-steps li { --s: clamp(0, calc((var(--p) - var(--from)) / 0.28), 1); position: relative; display: grid; align-content: start; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); }
+/* The line runs on from step to step: each part fills over its own column and the gap after it. */
+.a4-steps li::before { content: ""; position: absolute; inset: -5px calc(-1 * var(--gap-columns)) auto 0; height: 9px; background: var(--color-ink); transform: scaleX(var(--s)); transform-origin: left; }
+.a4-steps li:last-child::before { right: 0; }
+.a4-steps li > * { opacity: calc(0.28 + 0.72 * var(--s)); transform: translateY(calc((1 - var(--s)) * 18px)); }
+.a4-steps__range { font: 400 clamp(1.5rem, 2.2vw, 2rem)/1.1 var(--font-display); letter-spacing: var(--tracking-display); }
+.a4-steps h3 { font: 700 var(--text-lg)/1.3 var(--font-body); letter-spacing: 0; }
+@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  .js .a4-month { min-height: 320svh; }
+  .js .a4-month__pin { position: sticky; top: 0; height: 100svh; }
+}
+
+/* ---------- The price ---------- */
+.a4-price { padding-block: var(--section-gap); }
+.a4-price .h4-grid { align-items: end; row-gap: var(--space-xl); }
+.a4-price__value { grid-column: 1 / -1; padding-bottom: var(--space-xl); border-bottom: 4px solid var(--color-signal); font: 400 clamp(1.5rem, 5.6vw, 5.3rem)/1.1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.a4-price__value .v2-price__shrug { padding: 0.1em 0.3em 0.16em; background: var(--color-signal); color: var(--color-ink); font-family: var(--font-body); font-weight: 700; }
+.a4-price__note { grid-column: 1 / span 7; font-size: var(--text-lg); line-height: 1.5; }
+.a4-price__cta { grid-column: 9 / span 4; justify-self: end; }
+
+/* ---------- Examples ---------- */
+.a4-examples { padding-block: 0 var(--section-gap); }
+.a4-examples__head { align-items: end; row-gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+.a4-examples__head h2 { grid-column: 1 / span 6; font-size: var(--text-display-s); }
+.a4-examples__head p { grid-column: 7 / span 5; font-size: var(--text-lg); line-height: 1.5; }
+.a4-examples__list { margin: 0; padding: 0; list-style: none; }
+.a4-examples__list li { align-items: baseline; row-gap: var(--space-xs); padding-block: var(--space-lg); border-top: 1px solid var(--color-ink); }
+.a4-examples__tag { grid-column: 12 / span 1; justify-self: end; font-size: var(--text-sm); color: var(--color-ink-2); }
+.a4-examples__list h3 { grid-column: 1 / span 6; margin: 0; font: 400 var(--text-2xl)/1.12 var(--font-display); letter-spacing: var(--tracking-display); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.a4-examples__list p { grid-column: 7 / span 5; font-size: var(--text-md); }
+.a4-more { align-items: start; row-gap: var(--space-md); padding-block: var(--space-xl); border-block: 4px solid var(--color-signal); }
+.a4-more h3 { grid-column: 1 / span 6; font-size: var(--text-section); }
+.a4-more div { grid-column: 7 / span 5; display: grid; justify-items: start; gap: var(--space-md); font-size: var(--text-lg); line-height: 1.5; }
+
+@media (max-width: 60rem) {
+  .a4-hero { min-height: 0; }
+  .a4-hero__title, .a4-hero__aside, .a4-intro__statement, .a4-intro__body, .a4-office__still, .a4-office__text, .a4-team h2, .a4-team__text, .a4-price__note, .a4-price__cta, .a4-examples__head h2, .a4-examples__head p, .a4-examples__tag, .a4-examples__list h3, .a4-examples__list p, .a4-more h3, .a4-more div { grid-column: 1 / -1; }
+  .a4-hero__title { font-size: clamp(3rem, 14.5vw, 8rem); }
+  .a4-price__cta, .a4-examples__tag { justify-self: start; }
+  .a4-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-2xl); }
+  .a4-steps li:nth-child(2)::before { right: 0; }
+}
+@media (max-width: 40rem) {
+  .a4-steps { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+  .a4-steps li::before { right: 0; }
+  .a4-price__value { font-size: 2.5rem; white-space: normal; }
+}
+
+/* ---------- The live office page (/agentur/office) ---------- */
+.a4-live { position: relative; overflow: clip; padding-block: calc(var(--space-3xl) + var(--space-2xl)) var(--space-2xl); background: var(--color-signal); }
+.a4-live .h4-grid { align-items: end; row-gap: var(--space-lg); }
+.a4-live h1 { grid-column: 1 / span 7; font-size: var(--text-display-s); }
+.a4-live .lead { grid-column: 8 / span 5; }
+.a4-stage { padding-block: var(--section-gap-s); }
+.a4-stage__room { display: grid; place-items: center; padding-inline: var(--space-md); }
+.a4-stage canvas { display: block; max-width: 100%; image-rendering: pixelated; cursor: pointer; }
+.a4-stage .h4-grid { margin-top: var(--space-2xl); row-gap: var(--space-xl); align-items: start; }
+/* The lists inside are written by /office/office.js. */
+.office-people { grid-column: 1 / span 6; display: grid; align-content: start; gap: var(--space-lg); }
+.office-label { padding-bottom: var(--space-xs); border-bottom: 3px solid var(--color-ink); font-weight: 700; }
+.office-people ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.office-people li { display: flex; align-items: baseline; gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+.office-people li span:last-child, .office-empty { color: var(--color-ink-2); }
+.office-dot { flex: none; align-self: center; width: 10px; height: 10px; box-shadow: inset 0 0 0 1px var(--color-ink-2); }
+.a4-stage__text { grid-column: 8 / span 5; display: grid; justify-items: start; gap: var(--space-md); }
+.a4-stage__text p + p { color: var(--color-ink-2); }
+@media (max-width: 60rem) {
+  .a4-live h1, .a4-live .lead, .office-people, .a4-stage__text { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a4-office__still img { transition: none; }
+}

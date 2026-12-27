@@ -1,0 +1,193 @@
+---
+// Version 4 of the Shruggie Agency page (/agentur, /en/agency), in the system of the v4
+// Consulting page: same grid, type, controls and contact, with the Agency's yellow as its field.
+// Same copy as before, from content.agency and content.office: the small marketing team is the
+// preferred way of working, the examples show the range without turning it into product lines,
+// and the price is "ab ¯\_(ツ)_/¯ € im Monat" on purpose (offers are individual, the note says
+// so). The work section appears once agency.work.items has entries. The month ("Zum Start" to
+// "Zum Monatsende") is one scrolled chapter. Styles: styles/house/v4.css and consulting-v4.css
+// (shared), styles/house/agency-v4.css (this page, .a4-).
+import Base from "../../layouts/Base.astro";
+import Backdrop from "./Backdrop.astro";
+import V2Header from "./V2Header.astro";
+import V2Footer from "./V2Footer.astro";
+import ContactV4 from "./ContactV4.astro";
+import PriceText from "./PriceText.astro";
+import { priceReady } from "./price";
+import { label } from "./label";
+import { content, routes, type Lang } from "../../i18n";
+import "../../styles/v2.css";
+import "../../styles/house/v4.css";
+import "../../styles/house/consulting-v4.css";
+import "../../styles/house/agency-v4.css";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const a = content[lang].agency;
+const o = content[lang].office;
+const typed = a.hero.eyebrow.split(" · ");
+// The headline in three lines: first word, the middle, last word.
+const words = a.hero.title.split(" ");
+const lines = [words[0], words.slice(1, -1).join(" "), words.at(-1)!];
+const statement = a.intro.title.split(" ");
+const work = a.work.items as { client: string; title: string; body: string }[];
+const [teamId, examplesId] = a.nav.map((n) => n.href.slice(1));
+const price = a.team.price;
+// The content files hold labels and buttons in capitals; this version sets them in sentence case.
+const t = {
+  de: { cta: "Erstgespräch anfragen", secondary: "So arbeiten wir", month: "So arbeiten wir am liebsten", more: "Projekt anfragen", officeCta: "Zum Office" },
+  en: { cta: "Book a first call", secondary: "How we work", month: "How we like to work", more: "Start a project", officeCta: "To the office" },
+}[lang];
+const range = (s: string) => (lang === "en" ? s[0] + s.slice(1).toLowerCase() : label(s));
+// Where each step of the month starts to light up (progress of the chapter, 0 to 1).
+const from = [-1, 0.1, 0.36, 0.62];
+---
+
+<Base lang={lang} page="agency">
+  <div class="v2 h4 c4 a4" data-bg="wallpaper" data-theme="agency">
+    <V2Header lang={lang} brand="agency" />
+
+    <main id="main">
+      <!-- Hero: the headline on the yellow field, who it is for, what we do typed one after another. -->
+      <section class="a4-hero">
+        <Backdrop tone="acid" />
+        <div class="container h4-grid">
+          <h1 class="a4-hero__title" aria-label={a.hero.title}>
+            {lines.map((l, i) => <span class="h4-word" style={`--i:${i}`} aria-hidden="true">{l}</span>)}
+          </h1>
+          <div class="a4-hero__aside">
+            <p class="lead">{content[lang].house.shops.agency.title}</p>
+            <p class="a4-hero__typed" aria-label={typed.join(", ")}>
+              <span aria-hidden="true"><span data-typed data-words={JSON.stringify(typed)}>{typed[0]}</span><span class="v2-cursor">_</span></span>
+            </p>
+            <div class="a4-hero__actions">
+              <a class="c4-btn" href="#contact">{t.cta}</a>
+              <a class="c4-btn c4-btn--quiet" href={`#${teamId}`}>{t.secondary}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Who we are: the promise word by word, then how we work with a client. -->
+      <section class="a4-intro">
+        <div class="container h4-grid">
+          <h2 class="a4-intro__statement" data-scrub="view" style={`--count:${statement.length}`} aria-label={a.intro.title}>
+            {statement.map((w, n) => <span class="h4-w" style={`--n:${n}`} aria-hidden="true">{w}{" "}</span>)}
+          </h2>
+          <p class="a4-intro__body" data-reveal>{a.intro.body}</p>
+        </div>
+      </section>
+
+      <!-- The live pixel office (/agentur/office), with a still from it. -->
+      <section class="a4-office" aria-labelledby="a4-office">
+        <div class="container h4-grid">
+          <a class="a4-office__still" href={routes.office[lang]} tabindex="-1" aria-hidden="true">
+            <img src="/images/office-still.png" width="2077" height="1350" alt="" loading="lazy" decoding="async" />
+          </a>
+          <div class="a4-office__text" data-reveal>
+            <h2 id="a4-office">{o.teaser.title}</h2>
+            <p>{o.teaser.body}</p>
+            <a class="h4-link" href={routes.office[lang]}>{t.officeCta}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- The preferred way of working: the team and the network behind it. -->
+      <section id={teamId} class="a4-team" aria-labelledby="a4-team">
+        <div class="container h4-grid">
+          <h2 id="a4-team" data-reveal>{a.team.title}</h2>
+          <div class="a4-team__text" data-reveal style="--i:1">
+            <p>{a.team.body}</p>
+            <p>{a.team.network}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- The month, as one scrolled chapter: the section holds still while the four steps light
+           up one after another. Without script, on phones and with reduced motion all four stand. -->
+      <section class="a4-month" aria-labelledby="a4-month" data-scrub="pin">
+        <div class="a4-month__pin">
+          <Backdrop tone="acid" offset={1} />
+          <div class="container">
+            <h2 id="a4-month">{t.month}</h2>
+            <ol role="list" class="a4-steps">
+              {a.team.steps.map((s, i) => (
+                <li style={`--from:${from[i]}`}>
+                  <span class="a4-steps__range">{range(s.range)}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- The price, set large: it depends, and the note says why. -->
+      <section class="a4-price" aria-label={label(price.label)}>
+        <div class="container h4-grid">
+          {priceReady(price.value) && <p class="a4-price__value" data-reveal><PriceText text={price.value} label={price.shrugLabel} /></p>}
+          <p class="a4-price__note">{price.note}</p>
+          <a class="c4-btn a4-price__cta" href="#contact">{t.cta}</a>
+        </div>
+      </section>
+
+      <!-- What the team does, for example: range without product lines, then the open door. -->
+      <section id={examplesId} class="a4-examples" aria-labelledby="a4-examples">
+        <div class="container">
+          <div class="h4-grid a4-examples__head">
+            <h2 id="a4-examples" data-reveal>{a.examples.title}</h2>
+            <p data-reveal style="--i:1">{a.examples.body}</p>
+          </div>
+          <ul role="list" class="a4-examples__list">
+            {a.examples.items.map((s) => (
+              <li class="h4-grid" data-reveal>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                <span class="a4-examples__tag">{label(s.label)}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="h4-grid a4-more">
+            <h3>{a.examples.more.title}</h3>
+            <div>
+              <p>{a.examples.more.body}</p>
+              <a class="h4-link" href="#contact">{t.more}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {work.length > 0 && (
+        <section id="work" class="a4-examples" aria-labelledby="a4-work">
+          <div class="container">
+            <div class="h4-grid a4-examples__head"><h2 id="a4-work" data-reveal>{a.work.title}</h2></div>
+            <ul role="list" class="a4-examples__list">
+              {work.map((w) => (
+                <li class="h4-grid" data-reveal>
+                  <h3>{w.title}</h3>
+                  <p>{w.body}</p>
+                  <span class="a4-examples__tag">{w.client}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <ContactV4 lang={lang} brand="agency" />
+    </main>
+
+    <V2Footer lang={lang} brand="agency" />
+  </div>
+</Base>
+
+<script>
+  import { initV2 } from "../../scripts/v2";
+  import { initMotion } from "../../scripts/v4-motion";
+  initV2();
+  initMotion();
+</script>
